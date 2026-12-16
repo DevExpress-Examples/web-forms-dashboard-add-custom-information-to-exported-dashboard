@@ -13,7 +13,7 @@ namespace WebDashboard_CustomExport {
             DashboardFileStorage dashboardFileStorage = new DashboardFileStorage("~/App_Data/Dashboards");
             ASPxDashboard1.SetDashboardStorage(dashboardFileStorage);
 
-            DashboardSqlDataSource sqlDataSource = new DashboardSqlDataSource("SQL Data Source", "access97Connection");
+            DashboardSqlDataSource sqlDataSource = new DashboardSqlDataSource("SQL Data Source", "nwindConnection");
             SelectQuery query = SelectQueryFluentBuilder
                 .AddTable("SalesPerson")
                 .SelectAllColumns()
@@ -26,10 +26,10 @@ namespace WebDashboard_CustomExport {
         }
 
         protected void ASPxDashboard1_ConfigureDataConnection(object sender, ConfigureDataConnectionWebEventArgs e) {
-            if (e.ConnectionName == "access97Connection") {
-                Access97ConnectionParameters access97Params = new Access97ConnectionParameters();
-                access97Params.FileName = HostingEnvironment.MapPath(@"~/App_Data/nwind.mdb");
-                e.ConnectionParameters = access97Params;
+            if (e.ConnectionName == "nwindConnection") {
+                SQLiteConnectionParameters sqliteParams = new SQLiteConnectionParameters();
+                sqliteParams.FileName = HostingEnvironment.MapPath(@"~/App_Data/nwind.db");
+                e.ConnectionParameters = sqliteParams;
             }
         }
 

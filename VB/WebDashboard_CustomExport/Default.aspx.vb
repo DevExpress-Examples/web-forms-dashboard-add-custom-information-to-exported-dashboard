@@ -15,7 +15,7 @@ Namespace WebDashboard_CustomExport
 			Dim dashboardFileStorage As New DashboardFileStorage("~/App_Data/Dashboards")
 			ASPxDashboard1.SetDashboardStorage(dashboardFileStorage)
 
-			Dim sqlDataSource As New DashboardSqlDataSource("SQL Data Source", "access97Connection")
+			Dim sqlDataSource As New DashboardSqlDataSource("SQL Data Source", "nwindConnection")
 			Dim query As SelectQuery = SelectQueryFluentBuilder.AddTable("SalesPerson").SelectAllColumns().Build("Sales Person")
 			sqlDataSource.Queries.Add(query)
 
@@ -25,10 +25,10 @@ Namespace WebDashboard_CustomExport
 		End Sub
 
 		Protected Sub ASPxDashboard1_ConfigureDataConnection(ByVal sender As Object, ByVal e As ConfigureDataConnectionWebEventArgs)
-			If e.ConnectionName = "access97Connection" Then
-				Dim access97Params As New Access97ConnectionParameters()
-				access97Params.FileName = HostingEnvironment.MapPath("~/App_Data/nwind.mdb")
-				e.ConnectionParameters = access97Params
+			If e.ConnectionName = "nwindConnection" Then
+				Dim sqliteParams As New SQLiteConnectionParameters()
+				sqliteParams.FileName = HostingEnvironment.MapPath("~/App_Data/nwind.db")
+				e.ConnectionParameters = sqliteParams
 			End If
 		End Sub
 

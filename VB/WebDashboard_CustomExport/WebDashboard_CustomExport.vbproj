@@ -161,7 +161,7 @@
   <ItemGroup>
     <Content Include="App_Data\Dashboards\dashboard.xml" />
     <Content Include="App_Data\Images\dxLogo.png" />
-    <Content Include="App_Data\nwind.mdb" />
+    <Content Include="App_Data\nwind.db" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
@@ -211,4 +211,9 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite">
+      <Version>10.0.16</Version>
+    </PackageReference>
+  </ItemGroup>
 </Project>

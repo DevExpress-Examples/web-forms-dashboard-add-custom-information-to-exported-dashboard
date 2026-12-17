@@ -4,7 +4,7 @@
   <DataSources>
     <SqlDataSource ComponentName="sqlDataSource1">
       <Name>SQL Data Source</Name>
-      <Connection Name="access97Connection" FromAppConfig="true" />
+      <Connection Name="nwindConnection" FromAppConfig="true" />
       <Query Type="SelectQuery" Name="Sales Person">
         <Tables>
           <Table Name="SalesPerson" />
@@ -21,7 +21,7 @@
       <DataItems>
         <Dimension DataMember="CategoryName" UniqueName="DataItem0" />
         <Measure DataMember="Quantity" UniqueName="DataItem1" />
-        <Measure DataMember="Extended Price" UniqueName="DataItem3" />
+        <Measure DataMember="ExtendedPrice" UniqueName="DataItem3" />
       </DataItems>
       <GridColumns>
         <GridDimensionColumn>
@@ -38,7 +38,7 @@
     </Grid>
     <Chart ComponentName="chartDashboardItem1" Name="Chart" DataSource="sqlDataSource1" DataMember="Sales Person">
       <DataItems>
-        <Measure DataMember="Extended Price" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" UniqueName="DataItem0" />
         <Dimension DataMember="CategoryName" UniqueName="DataItem1" />
         <Dimension DataMember="OrderDate" UniqueName="DataItem2" />
       </DataItems>
@@ -60,7 +60,7 @@
     </Chart>
     <Card ComponentName="cardDashboardItem1" Name="Card" DataSource="sqlDataSource1" DataMember="Sales Person">
       <DataItems>
-        <Measure DataMember="Extended Price" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" UniqueName="DataItem0" />
         <Dimension DataMember="CategoryName" UniqueName="DataItem1" />
         <Dimension DataMember="OrderDate" DateTimeGroupInterval="MonthYear" UniqueName="DataItem2" />
       </DataItems>
